@@ -1,7 +1,7 @@
-
+using osztalynaplo.Models;
 using System.Text.Json.Serialization;
 
-namespace Farkas_Zoltán_backend
+namespace osztalynaplo
 {
     public class Program
     {
@@ -9,11 +9,8 @@ namespace Farkas_Zoltán_backend
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Services.AddControllers().AddJsonOptions(x => x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
-
-            builder.Services.AddCors(c => { c.AddPolicy("AllowOrigin", options => options.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader()); });
-
             // Add services to the container.
+            //builder.Services.AddControllers().AddJsonOptions(x => x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -21,8 +18,6 @@ namespace Farkas_Zoltán_backend
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
-
-            app.UseCors(options => options.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
